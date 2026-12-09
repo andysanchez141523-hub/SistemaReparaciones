@@ -1,0 +1,16 @@
+@model SistemaReparaciones.Models.Tecnico
+@{ ViewBag.Title = Model.TecnicoID == 0 ? "Nuevo técnico" : "Modificar técnico"; }
+<h1>@ViewBag.Title</h1>
+@using (Html.BeginForm("Guardar", "Tecnicos", FormMethod.Post, new { @class = "form" }))
+{
+    @Html.HiddenFor(m => m.TecnicoID)
+    @Html.LabelFor(m => m.Nombre)
+    @Html.TextBoxFor(m => m.Nombre)
+    @Html.ValidationMessageFor(m => m.Nombre)
+    @Html.LabelFor(m => m.Especialidad)
+    @Html.TextBoxFor(m => m.Especialidad)
+    <div class="form-actions">
+        <button class="btn btn-primary">Guardar</button>
+        <a class="btn" href="@Url.Action("Index")">Cancelar</a>
+    </div>
+}

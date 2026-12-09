@@ -1,0 +1,22 @@
+@model List<SistemaReparaciones.Models.Tecnico>
+@{ ViewBag.Title = "Técnicos"; }
+<div class="toolbar"><h1>Técnicos</h1><a class="btn btn-primary" href="@Url.Action("Crear")">+ Agregar</a></div>
+<table>
+    <thead><tr><th>ID</th><th>Nombre</th><th>Especialidad</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @foreach (var t in Model)
+    {
+        <tr>
+            <td>@t.TecnicoID</td><td>@t.Nombre</td><td>@t.Especialidad</td>
+            <td class="actions">
+                <a class="btn btn-sm" href="@Url.Action("Editar", new { id = t.TecnicoID })">Modificar</a>
+                @using (Html.BeginForm("Borrar", "Tecnicos", FormMethod.Post, new { onsubmit = "return confirm('¿Eliminar este técnico?')" }))
+                {
+                    @Html.Hidden("id", t.TecnicoID)
+                    <button class="btn btn-sm btn-danger">Borrar</button>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

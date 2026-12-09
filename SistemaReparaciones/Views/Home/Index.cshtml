@@ -1,0 +1,8 @@
+@{ ViewBag.Title = "Inicio"; }
+<h1>Bienvenido, @Session["admin"]</h1>
+<p>Seleccione el mantenimiento que desea realizar:</p>
+<div class="cards">
+    <a class="card" href="@Url.Action("Index", "Equipos")"><span>💻</span><h3>Equipos</h3></a>
+    <a class="card" href="@Url.Action("Index", "Usuarios")"><span>👤</span><h3>Usuarios</h3></a>
+    <a class="card" href="@Url.Action("Index", "Tecnicos")"><span>🛠️</span><h3>Técnicos</h3></a>
+</div>

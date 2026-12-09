@@ -1,0 +1,22 @@
+@model List<SistemaReparaciones.Models.Usuario>
+@{ ViewBag.Title = "Usuarios"; }
+<div class="toolbar"><h1>Usuarios</h1><a class="btn btn-primary" href="@Url.Action("Crear")">+ Agregar</a></div>
+<table>
+    <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.UsuarioID</td><td>@u.Nombre</td><td>@u.CorreoElectronico</td><td>@u.Telefono</td>
+            <td class="actions">
+                <a class="btn btn-sm" href="@Url.Action("Editar", new { id = u.UsuarioID })">Modificar</a>
+                @using (Html.BeginForm("Borrar", "Usuarios", FormMethod.Post, new { onsubmit = "return confirm('¿Eliminar este usuario?')" }))
+                {
+                    @Html.Hidden("id", u.UsuarioID)
+                    <button class="btn btn-sm btn-danger">Borrar</button>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,20 @@
+@model SistemaReparaciones.Models.Equipo
+@{ ViewBag.Title = Model.EquipoID == 0 ? "Nuevo equipo" : "Modificar equipo"; }
+<h1>@ViewBag.Title</h1>
+@using (Html.BeginForm("Guardar", "Equipos", FormMethod.Post, new { @class = "form" }))
+{
+    @Html.HiddenFor(m => m.EquipoID)
+    @Html.LabelFor(m => m.TipoEquipo)
+    @Html.TextBoxFor(m => m.TipoEquipo)
+    @Html.ValidationMessageFor(m => m.TipoEquipo)
+    @Html.LabelFor(m => m.Modelo)
+    @Html.TextBoxFor(m => m.Modelo)
+    @Html.ValidationMessageFor(m => m.Modelo)
+    @Html.LabelFor(m => m.UsuarioID)
+    @Html.DropDownListFor(m => m.UsuarioID, (IEnumerable<SelectListItem>)ViewBag.Usuarios)
+    @Html.ValidationMessageFor(m => m.UsuarioID)
+    <div class="form-actions">
+        <button class="btn btn-primary">Guardar</button>
+        <a class="btn" href="@Url.Action("Index")">Cancelar</a>
+    </div>
+}

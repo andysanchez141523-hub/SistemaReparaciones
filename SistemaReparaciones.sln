@@ -1,0 +1,34 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# SQL Server Management Studio Version 22
+VisualStudioVersion = 18.12.12412.261 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SistemaReparaciones", "SistemaReparaciones\SistemaReparaciones.csproj", "{5A3B6C1E-2D4F-4B7A-9C10-8E2F1A3D5B77}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Database", "Database", "{D37B4E38-5D91-4F70-A8D1-7E5E7F6E4C11}"
+	ProjectSection(SolutionItems) = preProject
+		Database\script_completo.sql = Database\script_completo.sql
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Default|Any CPU = Default|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5A3B6C1E-2D4F-4B7A-9C10-8E2F1A3D5B77}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A3B6C1E-2D4F-4B7A-9C10-8E2F1A3D5B77}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A3B6C1E-2D4F-4B7A-9C10-8E2F1A3D5B77}.Default|Any CPU.ActiveCfg = Release|Any CPU
+		{5A3B6C1E-2D4F-4B7A-9C10-8E2F1A3D5B77}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A3B6C1E-2D4F-4B7A-9C10-8E2F1A3D5B77}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D7862CF5-022B-442C-A0EC-8810941DF575}.Debug|Any CPU.ActiveCfg = Default
+		{D7862CF5-022B-442C-A0EC-8810941DF575}.Default|Any CPU.ActiveCfg = Default
+		{D7862CF5-022B-442C-A0EC-8810941DF575}.Release|Any CPU.ActiveCfg = Default
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BEBDBBAB-0D80-4601-B8AC-C59EB2D27CDE}
+	EndGlobalSection
+EndGlobal

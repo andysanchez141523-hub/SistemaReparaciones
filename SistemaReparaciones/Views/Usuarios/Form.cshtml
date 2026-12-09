@@ -1,0 +1,19 @@
+@model SistemaReparaciones.Models.Usuario
+@{ ViewBag.Title = Model.UsuarioID == 0 ? "Nuevo usuario" : "Modificar usuario"; }
+<h1>@ViewBag.Title</h1>
+@using (Html.BeginForm("Guardar", "Usuarios", FormMethod.Post, new { @class = "form" }))
+{
+    @Html.HiddenFor(m => m.UsuarioID)
+    @Html.LabelFor(m => m.Nombre)
+    @Html.TextBoxFor(m => m.Nombre)
+    @Html.ValidationMessageFor(m => m.Nombre)
+    @Html.LabelFor(m => m.CorreoElectronico)
+    @Html.TextBoxFor(m => m.CorreoElectronico)
+    @Html.ValidationMessageFor(m => m.CorreoElectronico)
+    @Html.LabelFor(m => m.Telefono)
+    @Html.TextBoxFor(m => m.Telefono)
+    <div class="form-actions">
+        <button class="btn btn-primary">Guardar</button>
+        <a class="btn" href="@Url.Action("Index")">Cancelar</a>
+    </div>
+}

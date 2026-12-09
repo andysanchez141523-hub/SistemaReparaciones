@@ -1,0 +1,17 @@
+@model SistemaReparaciones.Models.LoginViewModel
+@{ ViewBag.Title = "Iniciar sesión"; }
+<div class="login-box">
+    <h1>🔧 Sistema de Reparaciones</h1>
+    <h2>Iniciar sesión</h2>
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+    {
+        @Html.ValidationSummary(true, "", new { @class = "text-error" })
+        <label>Usuario</label>
+        @Html.TextBoxFor(m => m.Usuario, new { autofocus = "autofocus" })
+        @Html.ValidationMessageFor(m => m.Usuario)
+        <label>Contraseña</label>
+        @Html.PasswordFor(m => m.Clave)
+        @Html.ValidationMessageFor(m => m.Clave)
+        <button class="btn btn-primary full">Entrar</button>
+    }
+</div>

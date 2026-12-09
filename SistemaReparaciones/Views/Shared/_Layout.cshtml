@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Sistema de Reparaciones</title>
+    <link rel="stylesheet" href="@Url.Content("~/Content/Site.css")" />
+</head>
+<body>
+@if (Session["admin"] != null)
+{
+    <header class="navbar">
+        <a class="brand" href="@Url.Action("Index", "Home")">🔧 Reparaciones</a>
+        <nav>
+            <a href="@Url.Action("Index", "Equipos")">Equipos</a>
+            <a href="@Url.Action("Index", "Usuarios")">Usuarios</a>
+            <a href="@Url.Action("Index", "Tecnicos")">Técnicos</a>
+        </nav>
+        @using (Html.BeginForm("Logout", "Account", FormMethod.Post))
+        {
+            <span class="user">@Session["admin"]</span>
+            <button class="btn btn-light">Salir</button>
+        }
+    </header>
+}
+<main class="container">
+    @if (TempData["ok"] != null) { <div class="alert ok">@TempData["ok"]</div> }
+    @if (TempData["error"] != null) { <div class="alert error">@TempData["error"]</div> }
+    @RenderBody()
+</main>
+</body>
+</html>

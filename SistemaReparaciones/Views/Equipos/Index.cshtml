@@ -1,0 +1,22 @@
+@model List<SistemaReparaciones.Models.Equipo>
+@{ ViewBag.Title = "Equipos"; }
+<div class="toolbar"><h1>Equipos</h1><a class="btn btn-primary" href="@Url.Action("Crear")">+ Agregar</a></div>
+<table>
+    <thead><tr><th>ID</th><th>Tipo</th><th>Modelo</th><th>Usuario</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @foreach (var e in Model)
+    {
+        <tr>
+            <td>@e.EquipoID</td><td>@e.TipoEquipo</td><td>@e.Modelo</td><td>@e.NombreUsuario</td>
+            <td class="actions">
+                <a class="btn btn-sm" href="@Url.Action("Editar", new { id = e.EquipoID })">Modificar</a>
+                @using (Html.BeginForm("Borrar", "Equipos", FormMethod.Post, new { onsubmit = "return confirm('¿Eliminar este equipo?')" }))
+                {
+                    @Html.Hidden("id", e.EquipoID)
+                    <button class="btn btn-sm btn-danger">Borrar</button>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
